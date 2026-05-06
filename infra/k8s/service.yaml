@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: merry-northcutt-e4a9945c8a-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: merry-northcutt-e4a9945c8a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

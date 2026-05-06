@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: merry-northcutt-e4a9945c8a-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-05e49e-coll-e78283c9ddd54c138356da0f0869a09f/ # e.g. /infallible-naveen-... merry-northcutt-e4a9945c8a/
+  scaleTargetRef:
+    name: merry-northcutt-e4a9945c8a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: merry-northcutt-e4a9945c8a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
